@@ -1,0 +1,66 @@
+run_name: pixel_resdiff_v1
+seed: 42
+device: cuda:1
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+base:
+  config: configs/pixel_base_lograin_v1.yaml
+  checkpoint: saved_models/pixel_base_lograin_v1/best_jja_rmse.pt
+  cache_dir: work/experiments/pixel_base_lograin_v1/base_cache
+
+model:
+  family: pixel_resdiff
+  use_lr_rain: true
+  temporal_window: 8
+  base_channels: 48
+  time_embed_dim: 128
+  dropout: 0.05
+  parameterization: eps
+  sample_residual_clip: 20.0
+
+diffusion:
+  num_train_timesteps: 1000
+  beta_schedule: cosine
+  linear_start: 1.0e-4
+  linear_end: 2.0e-2
+  sampler: ddim
+  sampling_steps: 50
+  eta: 0.0
+
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  gradient_clip_norm: 5.0
+  loss_weights:
+    eps: 1.0
+  early_stop_patience: 30
+
+validation:
+  batch_size: 16
+  primary_metric: jja_rmse
+  sampler: ddim
+  sampling_steps: 50
+  num_samples: 1
+  num_eval_samples: 4
+  sample_seed: 123

@@ -1,0 +1,54 @@
+run_name: wgangp_v1
+seed: 42
+device: cuda:1
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+model:
+  generator:
+    lr_channels: 8
+    hr_topography_channels: 1
+    noise_channels: 4
+    base_channels: 48
+    lr_blocks: 4
+    hr_blocks: 4
+  critic:
+    lr_channels: 8
+    hr_topography_channels: 1
+    widths: [32, 64, 128, 128]
+
+training:
+  warm_start_epochs: 5
+  gan_epochs: 100
+  batch_size_warmstart: 64
+  batch_size_gan: 32
+  validation_batch_size: 32
+  learning_rate_g: 1.0e-4
+  learning_rate_c: 1.0e-4
+  betas: [0.5, 0.9]
+  critic_steps: 5
+  gradient_penalty_weight: 10.0
+  train_ensemble_size: 4
+  val_ensemble_size: 8
+  warm_start_log_weight: 0.1
+  raw_content_weight: 100.0
+  log_content_weight: 10.0
+
+sampler:
+  enabled: true
+  thresholds: [0.1, 1.0, 10.0]
+  target_probs: [0.10, 0.20, 0.35, 0.35]

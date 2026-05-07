@@ -1,0 +1,74 @@
+# GeoSciAI2026 public repo hygiene
+#
+# Track source code, configs, scripts, shell wrappers, tests, notebooks, and docs.
+# Ignore data, generated experiments, checkpoints, local environments, and third-party references.
+
+# Third-party reference repos and papers
+/references/
+/papers/
+
+# Data and generated scientific artifacts
+/data/
+/work/
+/saved_models/
+/checkpoints/
+/runs/
+/outputs/
+/artifacts/
+/logs/
+/wandb/
+/tensorboard/
+
+# Large model/data artifacts
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.npz
+*.npy
+*.nc
+*.nc4
+*.h5
+*.hdf5
+*.zarr
+*.grib
+*.grb
+*.pkl
+*.pickle
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+.env
+.env.*
+.python-version
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Notebook/editor/OS files
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Local scratch / temp
+/tmp/
+/temp/
+*.tmp

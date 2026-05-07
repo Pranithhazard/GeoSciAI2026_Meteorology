@@ -1,0 +1,79 @@
+run_name: stage2b_latent_diffusion_a4_with_lrrain_scaledhybrid
+seed: 42
+device: cuda:1
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+model:
+  family: latent_diffusion
+  stage1_backbone_config: configs/betavae_hr_rain_topo_a4.yaml
+  stage1_backbone_checkpoint: saved_models/betavae_hr_rain_topo_a4/best_jja_rmse.pt
+  use_lr_rain: true
+  prior_use_hr_topography: true
+  use_latent_scaling: true
+  temporal_window: 8
+  temporal_compression: average
+  base_channels: 32
+  recurrent_channels: [32, 64, 64]
+  latent_feature_channels: 32
+  cond_channels: 32
+  latent_channels: 4
+  latent_hw: [10, 10]
+  parameterization: eps
+  denoiser_base_channels: 64
+  time_embed_dim: 128
+  dropout: 0.15
+  recurrent_dropout: 0.0
+
+diffusion:
+  num_train_timesteps: 200
+  beta_schedule: linear
+  linear_start: 1.0e-4
+  linear_end: 2.0e-2
+  sampling_steps: 25
+  eta: 0.0
+  p_uncond: 0.1
+  guidance_scale: 1.5
+
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  gradient_clip_norm: 5.0
+  occurrence_pos_weight: null
+  amount_loss: huber
+  field_loss: mse
+  x0_loss: huber
+  use_reconstruction_loss: true
+  loss_weights:
+    eps: 1.0
+    x0: 0.1
+    occurrence: 1.0
+    amount: 0.5
+    raw: 10.0
+    log: 1.0
+  early_stop_patience: 50
+
+validation:
+  batch_size: 16
+  primary_metric: jja_rmse
+  sample_seed: 123

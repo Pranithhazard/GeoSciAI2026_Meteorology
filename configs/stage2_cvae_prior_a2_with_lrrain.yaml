@@ -1,0 +1,62 @@
+run_name: stage2_cvae_prior_a2_with_lrrain
+seed: 42
+device: cuda:1
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+model:
+  family: latent_prior
+  prior_variant: gaussian
+  stage1_backbone_config: configs/betavae_hr_rain_topo.yaml
+  stage1_backbone_checkpoint: saved_models/betavae_hr_rain_topo/best_jja_rmse.pt
+  use_lr_rain: true
+  prior_use_hr_topography: true
+  temporal_window: 8
+  temporal_compression: average
+  base_channels: 32
+  recurrent_channels: [32, 64, 64]
+  latent_feature_channels: 32
+  dropout: 0.15
+  recurrent_dropout: 0.0
+
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  gradient_clip_norm: 5.0
+  latent_loss: huber
+  amount_loss: huber
+  field_loss: mse
+  occurrence_pos_weight: null
+  early_stop_patience: 50
+  loss_weights:
+    latent: 0.0
+    latent_kl: 1.0
+    latent_mean: 5.0
+    occurrence: 4.0
+    amount: 2.0
+    raw: 100.0
+    log: 10.0
+
+validation:
+  batch_size: 16
+  primary_metric: jja_rmse

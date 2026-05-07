@@ -1,0 +1,66 @@
+run_name: repr_a5_sp10_obs_beta1em2
+seed: 42
+device: cuda:0
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+model:
+  family: hr_rain_beta_vae
+  base_channels: 32
+  latent_channels: 1
+  latent_hw: [10, 10]
+  dropout: 0.10
+  decoder_use_hr_topography: true
+  amount_log_max: 6.0
+  observable_head: true
+  observable_dim: 7
+  observable_hidden_dim: 128
+
+training:
+  epochs: 150
+  batch_size: 32
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  gradient_clip_norm: 5.0
+  occurrence_loss: bce
+  focal_gamma: 2.0
+  amount_loss: huber
+  occurrence_pos_weight: null
+  early_stop_patience: 50
+  observable_loss: smooth_l1
+  observable_loss_weight: 0.1
+  loss_weights:
+    occurrence: 4.0
+    amount: 2.0
+    raw: 100.0
+    log: 10.0
+  kl:
+    use_kl: true
+    mode: beta
+    beta: 1.0e-2
+    beta_warmup_epochs: 20
+    capacity_max: 25.0
+    capacity_warmup_epochs: 20
+    capacity_gamma: 25.0
+
+validation:
+  batch_size: 32
+  primary_metric: jja_rmse

@@ -1,0 +1,49 @@
+run_name: pixel_event_unet_top15_intensity_v1
+seed: 42
+device: cuda:1
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+event_filter:
+  method: train_top_fraction_by_rain_mass
+  top_fraction: 0.15
+
+model:
+  family: pixel_event_unet
+  use_lr_rain: true
+  temporal_window: 8
+  base_channels: 48
+  dropout: 0.05
+
+training:
+  epochs: 200
+  batch_size: 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  gradient_clip_norm: 5.0
+  loss: intensity_weighted_huber
+  wet_weight: 1.5
+  intensity_weight: 4.0
+  early_stop_patience: 60
+
+validation:
+  batch_size: 16
+  primary_metric: jja_event_rmse

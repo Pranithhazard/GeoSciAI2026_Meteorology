@@ -1,0 +1,64 @@
+run_name: wgangp_v2_occurrence_amount
+seed: 42
+device: cuda:1
+amp: false
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+model:
+  generator:
+    lr_channels: 8
+    hr_topography_channels: 1
+    noise_channels: 4
+    base_channels: 48
+    lr_blocks: 4
+    hr_blocks: 4
+    output_mode: occurrence_amount
+    amount_log_max: 6.0
+  critic:
+    lr_channels: 8
+    hr_topography_channels: 1
+    candidate_occurrence_channels: 1
+    widths: [32, 64, 128, 128]
+
+training:
+  content_pretrain_epochs: 20
+  gan_finetune_epochs: 40
+  batch_size_content: 64
+  batch_size_gan: 32
+  validation_batch_size: 32
+  learning_rate_g: 1.0e-4
+  learning_rate_c: 1.0e-4
+  betas: [0.5, 0.9]
+  critic_steps: 5
+  gradient_penalty_weight: 10.0
+  train_ensemble_size: 4
+  val_ensemble_size: 8
+  gan_early_stop_patience: 8
+  occurrence_pos_weight: null
+  amount_loss: l1
+  loss_weights:
+    occurrence: 4.0
+    amount: 2.0
+    raw: 100.0
+    log: 10.0
+    adversarial: 0.05
+
+sampler:
+  enabled: false
