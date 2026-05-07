@@ -4,6 +4,7 @@
 # Ignore data, generated experiments, checkpoints, local environments, and third-party references.
 
 # Third-party reference repos and papers
+/docs/
 /references/
 /papers/
 

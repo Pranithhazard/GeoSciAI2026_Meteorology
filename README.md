@@ -1,55 +1,81 @@
-# GeoSciAI2026
+# GeoSciAI2026 Meteorology
 
-PyTorch-first research workspace for the GeoSciAI2026 precipitation downscaling challenge.
+Research code for GeoSciAI2026 precipitation and meteorology experiments.
 
-## Layout
+The project started as a precipitation downscaling workspace and has evolved into a compact playground for:
 
-- `data/lr_data/`, `data/hr_data/`: challenge data kept in-place under `data/`.
-- `sample_codes/`: organizer-provided reference scripts kept untouched.
-- `cGAN-main/`: bundled TensorFlow/Keras Harris-style reference code.
-- `papers/`: bundled paper PDFs.
-- `docs/`: markdown documentation, context, brainstorming, and setup notes.
-- `notebooks/`: exploratory Jupyter notebooks.
-- `work/`: generated figures, logs, metrics, and experiment outputs.
-- `saved_models/`: saved checkpoints and weight files.
-- `src/geosciai2026/`: new local Python package for data, models, training, and eval.
-- `scripts/`: runnable project Python entrypoints.
-- `shellscripts/`: shell wrappers for training, validation, and prediction runs.
-- `configs/`: YAML experiment configs.
-- `tests/`: smoke tests for the local PyTorch stack.
+- HR rain autoencoders and beta-VAEs
+- latent representation learning
+- LR meteorology state compression
+- latent diffusion and pixel diffusion diagnostics
+- future compact dynamics models
 
-## First useful commands
+## Repository Layout
+
+- `src/geosciai2026/`: core Python package
+- `configs/`: experiment YAML configs
+- `scripts/`: Python training/evaluation entrypoints
+- `shellscripts/`: shell wrappers for launching runs
+- `notebooks/`: visualization and inspection notebooks
+- `tests/`: smoke tests and regression tests
+- `sample_codes/`: original small reference/sample scripts
+
+## Setup
+
+Install dependencies with Poetry:
 
 ```bash
-make check-gpu
-make visualize-data
+poetry install
+```
+
+Run tests:
+
+```bash
+poetry run ruff check src scripts tests
 make test
 ```
 
-## Training flow
+## Common Commands
 
-You can use either the Makefile or the shell wrappers.
-
-```bash
-make train
-make validate
-make predict
-```
+Train an HR-rain beta-VAE:
 
 ```bash
-bash shellscripts/train_wgangp.sh
-bash shellscripts/validate_checkpoint.sh
-bash shellscripts/predict_jja2003.sh
+bash shellscripts/hr_rain_beta_vae/train_nohup.sh \
+  --config configs/repr_a5_sp10_obs_beta1em2.yaml \
+  --device cuda:0
 ```
 
-The shell wrappers are useful when you want to swap configs or checkpoints on the fly:
+Evaluate an HR-rain beta-VAE:
 
 ```bash
-bash shellscripts/train_wgangp.sh configs/wgangp_v1.yaml
-bash shellscripts/train_wgangp.sh configs/wgangp_v1.yaml saved_models/wgangp_v1/last.pt
-bash shellscripts/validate_checkpoint.sh configs/wgangp_v1.yaml saved_models/wgangp_v1/best_jja_rmse.pt
-bash shellscripts/predict_jja2003.sh configs/wgangp_v1.yaml saved_models/wgangp_v1/best_jja_rmse.pt 16
+bash shellscripts/hr_rain_beta_vae/eval.sh \
+  --config configs/repr_a5_sp10_obs_beta1em2.yaml \
+  --checkpoint saved_models/repr_a5_sp10_obs_beta1em2/best_jja_rmse.pt \
+  --device cuda:0
 ```
 
-Generated experiment outputs are written to `work/experiments/<run_name>/`.
-Saved checkpoints are written to `saved_models/<run_name>/`.
+Train the LR meteorology VAE beta sweep:
+
+```bash
+bash shellscripts/lr_meteorology_vae/train_wave1_nohup.sh
+```
+
+Evaluate an LR meteorology VAE:
+
+```bash
+bash shellscripts/lr_meteorology_vae/eval.sh \
+  --config configs/lrmet_vae_sp10_beta1em3.yaml \
+  --checkpoint saved_models/lrmet_vae_sp10_beta1em3/best_jja_rmse.pt \
+  --device cuda:0 \
+  --save-arrays
+```
+
+## Outputs
+
+- experiment logs/metrics: `work/experiments/<run_name>/`
+- checkpoints: `saved_models/<run_name>/`
+- notebooks can be used for visual inspection after training
+
+## Notes
+
+This is an active research codebase. Some branches are retained because they produced useful negative results, not because they are recommended final models.
