@@ -14,6 +14,12 @@ from .constants import (
     LR_DYNAMIC_VARS_NO_RAIN,
 )
 from .dataset import GeoSciTensorDataset, SplitTensors, build_split_tensors
+from .forced_rain_latent_dynamics import (
+    ForcedRainLatentInputs,
+    ForcedRainLatentWindowDataset,
+    build_forced_inputs_for_cache,
+    load_forced_rain_latent_datasets,
+)
 from .hr_rain_autoencoder import (
     HrRainAutoencoderDataset,
     HrRainAutoencoderTensors,
@@ -21,6 +27,13 @@ from .hr_rain_autoencoder import (
     prepare_hr_rain_autoencoder_datasets,
 )
 from .io import LoadedGeoSciData, load_geosciai_data
+from .latent_downscaling import (
+    LatentDownscalingDataset,
+    LatentDownscalingInputs,
+    LatentTargetStats,
+    load_latent_downscaling_datasets,
+    make_event_balanced_sampler,
+)
 from .latent_prior import prepare_latent_prior_datasets
 from .lr_meteorology_autoencoder import (
     DEFAULT_LR_MET_DYNAMIC_VARS,
@@ -63,6 +76,8 @@ __all__ = [
     "DEFAULT_TRAIN_YEARS",
     "DEFAULT_VAL_YEAR",
     "DEFAULT_LR_MET_DYNAMIC_VARS",
+    "ForcedRainLatentInputs",
+    "ForcedRainLatentWindowDataset",
     "GeoSciTensorDataset",
     "HIDDEN_EVAL_YEAR_LABEL",
     "HR_AUX_VARS",
@@ -70,6 +85,9 @@ __all__ = [
     "HrRainAutoencoderDataset",
     "HrRainAutoencoderTensors",
     "JJA_1998_SLICE",
+    "LatentDownscalingDataset",
+    "LatentDownscalingInputs",
+    "LatentTargetStats",
     "LR_CHANNEL_ORDER",
     "LR_CHANNEL_ORDER_NO_RAIN",
     "LR_DYNAMIC_VARS",
@@ -86,6 +104,7 @@ __all__ = [
     "SampleRef",
     "SplitTensors",
     "build_hr_rain_autoencoder_tensors",
+    "build_forced_inputs_for_cache",
     "build_lr_meteorology_autoencoder_tensors",
     "build_rain_event_datasets",
     "build_rain_weighted_sampler",
@@ -106,10 +125,13 @@ __all__ = [
     "normalize_rain_observables",
     "observable_stats_from_any",
     "prepare_hr_rain_autoencoder_datasets",
+    "load_forced_rain_latent_datasets",
+    "load_latent_downscaling_datasets",
     "prepare_latent_prior_datasets",
     "prepare_lr_meteorology_autoencoder_datasets",
     "prepare_pixel_diffusion_datasets",
     "standardize_residual",
     "unstandardize_residual",
     "validate_lr_met_dynamic_vars",
+    "make_event_balanced_sampler",
 ]

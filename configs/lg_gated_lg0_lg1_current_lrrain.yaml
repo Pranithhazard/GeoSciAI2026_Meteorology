@@ -1,0 +1,26 @@
+run_name: lg_gated_lg0_lg1_current_lrrain
+seed: 42
+device: cuda:0
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+models:
+  dry:
+    config: configs/lg0_a5_latent_ddpm_current_lrrain.yaml
+    checkpoint: saved_models/lg0_a5_latent_ddpm_current_lrrain/best_jja_sample_rain_rmse.pt
+  wet:
+    config: configs/lg1_a5_latent_bridge_current_lrrain.yaml
+    checkpoint: saved_models/lg1_a5_latent_bridge_current_lrrain/best_jja_sample_rain_rmse.pt
+
+gate:
+  dry_lr_rain_mass_threshold: 1.0e-6
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+validation:
+  batch_size: 128

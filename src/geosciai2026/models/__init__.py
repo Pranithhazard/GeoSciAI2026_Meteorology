@@ -1,10 +1,12 @@
 """Model definitions for GeoSciAI2026."""
 
 from .critic import ConditionalCritic
+from .forced_rain_latent_dynamics import ForcedConvGRURainLatentDynamics
 from .generator import ConditionalGenerator
 from .geotrunet import GeoTRUNET
 from .hr_rain_beta_vae import HRRainBetaVAE
 from .latent_diffusion_model import ConditionalLatentDiffusionModel
+from .latent_downscaler import LatentDownscalingResNet
 from .latent_prior_deterministic import DeterministicLatentRegressor
 from .latent_prior_net import FrozenStage1Backbone, GaussianLatentPriorNet
 from .lr_meteorology_beta_vae import LRMeteorologyBetaVAE
@@ -18,9 +20,11 @@ __all__ = [
     "ConditionalLatentDiffusionModel",
     "DeterministicLatentRegressor",
     "FrozenStage1Backbone",
+    "ForcedConvGRURainLatentDynamics",
     "GaussianLatentPriorNet",
     "GeoTRUNET",
     "HRRainBetaVAE",
+    "LatentDownscalingResNet",
     "LRMeteorologyBetaVAE",
     "PixelBaseUNet",
     "PixelResidualDenoiser",

@@ -1,0 +1,59 @@
+run_name: ld0_a5_resnet_current_lrrain
+seed: 42
+device: cuda:0
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+  dynamic_vars: [temp, slp, ua850, va850, ta850, hus850]
+  include_lr_rain: true
+  include_lr_topography: true
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+cache:
+  cache_dir: work/experiments/rain_latent_dynamics_a5/cache
+
+model:
+  family: latent_downscaling
+  variant: resnet
+  stage1_backbone_config: configs/repr_a5_sp10_obs_beta1em2.yaml
+  stage1_backbone_checkpoint: saved_models/repr_a5_sp10_obs_beta1em2/best_jja_rmse.pt
+  condition_history_length: 1
+  latent_channels: 1
+  latent_hw: [10, 10]
+  input_channels: 8
+  base_channels: 32
+  num_blocks: 4
+  dropout: 0.05
+
+event_sampling:
+  enabled: true
+  threshold_quantile: 0.75
+  event_fraction: 0.5
+
+training:
+  epochs: 200
+  batch_size: 128
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  loss: l1
+  gradient_clip_norm: 5.0
+  early_stop_patience: null
+
+validation:
+  batch_size: 128
+  primary_metric: jja_latent_l1

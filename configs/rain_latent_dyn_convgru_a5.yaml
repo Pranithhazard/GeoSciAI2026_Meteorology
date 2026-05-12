@@ -1,0 +1,54 @@
+run_name: rain_latent_dyn_convgru_a5
+seed: 42
+device: cuda:0
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+data:
+  wet_threshold: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+cache:
+  cache_dir: work/experiments/rain_latent_dynamics_a5/cache
+
+model:
+  family: rain_latent_dynamics
+  variant: convgru
+  stage1_backbone_config: configs/repr_a5_sp10_obs_beta1em2.yaml
+  stage1_backbone_checkpoint: saved_models/repr_a5_sp10_obs_beta1em2/best_jja_rmse.pt
+  history_length: 8
+  latent_channels: 1
+  latent_hw: [10, 10]
+  hidden_channels: 32
+  kernel_size: 3
+  dropout: 0.05
+  recurrent_dropout: 0.0
+
+training:
+  epochs: 100
+  batch_size: 128
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  gradient_clip_norm: 5.0
+  early_stop_patience: 20
+
+validation:
+  batch_size: 128
+  primary_metric: jja_latent_rmse
+
+rollout:
+  horizons: [1, 2, 4, 8]
+  max_windows: 512
