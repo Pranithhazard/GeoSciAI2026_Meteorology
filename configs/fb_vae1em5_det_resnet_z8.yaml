@@ -1,0 +1,45 @@
+run_name: fb_vae1em5_det_resnet_z8
+seed: 42
+device: cuda:0
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+cache:
+  cache_dir: work/experiments/final_boss_vae1em5_z8/cache
+
+data:
+  dynamic_vars: [rain, temp, slp, ua850, va850, ta850, hus850]
+  include_lr_topography: true
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+model:
+  family: final_boss_latent
+  variant: deterministic
+  autoencoder_config: configs/fb_ae_vae_z8_beta1em5.yaml
+  autoencoder_checkpoint: saved_models/fb_ae_vae_z8_beta1em5/best_jja_rmse.pt
+  input_channels: 8
+  latent_channels: 8
+  hidden_channels: 64
+  num_blocks: 4
+  dropout: 0.05
+
+training:
+  epochs: 120
+  batch_size: 128
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-4
+  gradient_clip_norm: 5.0
+  event_sampling: true
+  event_weight_gamma: 1.0
+  event_weight_max: 4.0
+
+validation:
+  batch_size: 128
+  num_samples: 1
+  sampling_steps: 25

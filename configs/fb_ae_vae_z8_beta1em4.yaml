@@ -1,0 +1,43 @@
+run_name: fb_ae_vae_z8_beta1em4
+seed: 42
+device: cuda:0
+
+paths:
+  data_root: data
+  work_root: work
+  saved_models_root: saved_models
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+
+split:
+  train_years: [1994, 1995, 1996, 1997]
+  val_year: 1998
+  jja_start: 604
+  jja_stop: 972
+
+model:
+  family: final_boss_autoencoder
+  variant: vae
+  latent_channels: 8
+  latent_hw: [10, 10]
+  base_channels: 32
+  hidden_channels: 128
+  dropout: 0.05
+  decoder_use_hr_topography: true
+  saturation_bound: 5.0
+
+training:
+  epochs: 120
+  batch_size: 64
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  gradient_clip_norm: 5.0
+  event_weight_alpha: 1.0
+  event_weight_max: 5.0
+  mse_weight: 0.1
+  beta: 1.0e-4
+
+validation:
+  batch_size: 64

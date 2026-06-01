@@ -1,6 +1,12 @@
 """Model definitions for GeoSciAI2026."""
 
 from .critic import ConditionalCritic
+from .final_boss_autoencoder import FinalBossRainAutoencoder
+from .final_boss_latent import (
+    FinalBossDeterministicLatent,
+    FinalBossLatentBridge,
+    FinalBossLatentDDPM,
+)
 from .forced_rain_latent_dynamics import ForcedConvGRURainLatentDynamics
 from .generator import ConditionalGenerator
 from .geotrunet import GeoTRUNET
@@ -19,6 +25,10 @@ __all__ = [
     "ConditionalGenerator",
     "ConditionalLatentDiffusionModel",
     "DeterministicLatentRegressor",
+    "FinalBossDeterministicLatent",
+    "FinalBossLatentBridge",
+    "FinalBossLatentDDPM",
+    "FinalBossRainAutoencoder",
     "FrozenStage1Backbone",
     "ForcedConvGRURainLatentDynamics",
     "GaussianLatentPriorNet",
